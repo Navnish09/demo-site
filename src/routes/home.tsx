@@ -204,9 +204,9 @@ export const meta: MetaFunction = () => [
 
 export const links: LinksFunction = () => [
   { rel: "canonical", href: "https://davfin.com/" },
-  { rel: "icon", href: "/assets/favicon.svg", type: "image/svg+xml" },
-  { rel: "apple-touch-icon", href: "/assets/favicon.svg" },
-  { rel: "manifest", href: "/site.webmanifest" },
+  { rel: "icon", href: `${import.meta.env.BASE_URL}assets/favicon.svg`, type: "image/svg+xml" },
+  { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}assets/favicon.svg` },
+  { rel: "manifest", href: `${import.meta.env.BASE_URL}site.webmanifest` },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
   {
@@ -842,7 +842,6 @@ export default function Home() {
               className="form form-light card reveal"
               id="careers-form"
               noValidate
-              data-endpoint="/api/careers"
               data-type="careers"
               aria-labelledby="careers-form-title"
             >
@@ -1055,7 +1054,6 @@ export default function Home() {
               className="form card reveal"
               id="contact-form"
               noValidate
-              data-endpoint="/api/contact"
               data-type="contact"
               aria-labelledby="contact-form-title"
             >

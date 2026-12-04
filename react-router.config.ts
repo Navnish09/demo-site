@@ -1,6 +1,9 @@
 import type { Config } from "@react-router/dev/config";
 
+// Static build for GitHub Pages (https://navnish09.github.io/demo-site/).
 export default {
   appDirectory: "src",
-  ssr: true,
+  ssr: false,
+  prerender: ["/", "/privacy.html"],
+  basename: "/demo-site/",
 } satisfies Config;

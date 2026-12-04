@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env node_modules/@react-router/dev/bin.js dev",
     "build": "react-router build",
+    "build:pages": "react-router build && node scripts/pages-postbuild.mjs",
     "start": "node --env-file-if-exists=.env node_modules/@react-router/serve/bin.js ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",

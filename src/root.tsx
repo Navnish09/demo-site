@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, isRouteErrorResponse } from "react-router";
+import { Link, Links, Meta, Outlet, Scripts, isRouteErrorResponse } from "react-router";
 import type { ReactNode } from "react";
 import type { Route } from "./+types/root";
 
@@ -8,6 +8,14 @@ export function Layout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        {/* GitHub Pages serves the "/" prerender for /index.html too; rewrite the URL before
+            hydration so the client matches the same route the HTML was rendered for. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(/\\/index\\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.slice(0,-10)+location.search+location.hash)",
+          }}
+        />
         <Meta />
         <Links />
       </head>
@@ -35,7 +43,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
       </title>
       <h1>{notFound ? "Page not found" : "Something went wrong"}</h1>
       <p>
-        <a href="/">← Back to home</a>
+        <Link to="/">← Back to home</Link>
       </p>
     </main>
   );

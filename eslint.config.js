@@ -36,7 +36,15 @@ export default tseslint.config(
         "warn",
         {
           allowConstantExport: true,
-          allowExportNames: ["meta", "links", "loader", "action", "ErrorBoundary", "Layout"],
+          allowExportNames: [
+            "meta",
+            "links",
+            "loader",
+            "clientLoader",
+            "action",
+            "ErrorBoundary",
+            "Layout",
+          ],
         },
       ],
       "@typescript-eslint/no-unused-vars": "off",
