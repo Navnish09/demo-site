@@ -1,0 +1,47 @@
+{
+  "name": "davfin-site",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env node_modules/@react-router/dev/bin.js dev",
+    "build": "react-router build",
+    "start": "node --env-file-if-exists=.env node_modules/@react-router/serve/bin.js ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@react-router/node": "^7",
+    "@react-router/serve": "^7",
+    "isbot": "^5",
+    "lenis": "1.1.20",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@react-router/dev": "^7",
+    "@types/node": "^22.16.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.32.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.6",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^15.15.0",
+    "jsdom": "^20.0.3",
+    "prettier": "^3.7.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "8.1.7",
+    "vitest": "^4.1.12"
+  }
+}
