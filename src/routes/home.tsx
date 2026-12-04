@@ -6,6 +6,9 @@ import { initInteractions } from "@/lib/interactions";
 import { LogoMark } from "@/components/Logo";
 import stylesheet from "@/styles.css?url";
 
+// Shared `forms` Edge Function in the davfin Supabase project (see supabase/README in davfin).
+const FORMS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/forms`;
+
 export const meta: MetaFunction = () => [
   {
     name: "viewport",
@@ -843,6 +846,7 @@ export default function Home() {
               id="careers-form"
               noValidate
               data-type="careers"
+              data-endpoint={`${FORMS_URL}/careers`}
               aria-labelledby="careers-form-title"
             >
               <h3 id="careers-form-title" className="form-title">
@@ -1055,6 +1059,7 @@ export default function Home() {
               id="contact-form"
               noValidate
               data-type="contact"
+              data-endpoint={`${FORMS_URL}/contact`}
               aria-labelledby="contact-form-title"
             >
               <h3 id="contact-form-title" className="form-title">

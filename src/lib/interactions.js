@@ -636,6 +636,7 @@ export function initInteractions() {
       data.delete("_gotcha");
       data.append("form", form.dataset.type);
       data.append("submitted_at", new Date().toISOString());
+      data.append("site", "demo-site");
       const endpoint = form.dataset.endpoint;
 
       try {
