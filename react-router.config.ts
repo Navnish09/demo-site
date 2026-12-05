@@ -4,6 +4,6 @@ import type { Config } from "@react-router/dev/config";
 export default {
   appDirectory: "src",
   ssr: false,
-  prerender: ["/", "/privacy.html"],
+  prerender: ["/", "/privacy.html", "/careers.html"],
   basename: "/demo-site/",
 } satisfies Config;

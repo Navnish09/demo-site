@@ -19,6 +19,10 @@ describe("App routing", () => {
     expect(match("/privacy.html")).toBe("routes/privacy.tsx");
   });
 
+  it("serves the careers page at /careers.html", () => {
+    expect(match("/careers.html")).toBe("routes/careers.tsx");
+  });
+
   it("falls back to the not-found route", () => {
     expect(match("/nope")).toBe("routes/not-found.tsx");
   });

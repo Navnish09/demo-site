@@ -136,38 +136,6 @@ em,
   mix-blend-mode: difference;
 }
 
-/* ---------- Custom cursor (pointer devices only) ---------- */
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--white);
-  mix-blend-mode: difference;
-  pointer-events: none;
-  z-index: 999;
-  transform: translate3d(-100px, -100px, 0);
-  transition:
-    width 0.3s var(--ease),
-    height 0.3s var(--ease),
-    opacity 0.3s;
-  opacity: 0;
-}
-.cursor.is-active {
-  opacity: 1;
-}
-.cursor.is-hover {
-  width: 56px;
-  height: 56px;
-}
-@media (hover: none), (pointer: coarse) {
-  .cursor {
-    display: none;
-  }
-}
-
 /* ---------- Buttons ---------- */
 .btn {
   --bg: transparent;
@@ -192,8 +160,7 @@ em,
   white-space: nowrap;
   transition:
     color 0.4s var(--ease),
-    border-color 0.4s var(--ease),
-    transform 0.3s var(--ease);
+    border-color 0.4s var(--ease);
 }
 .btn::before {
   content: "";
@@ -279,7 +246,8 @@ em,
     border-color 0.4s;
   border-bottom: 1px solid transparent;
 }
-.site-header.is-scrolled {
+.site-header.is-scrolled,
+.site-header.is-solid {
   background: rgba(10, 10, 10, 0.72);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
@@ -424,13 +392,6 @@ em,
   padding: calc(var(--header-h) + 40px) 0 40px;
   overflow: hidden;
 }
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.9;
-}
 .hero-grid {
   position: absolute;
   inset: 0;
@@ -477,7 +438,7 @@ em,
 }
 
 .hero-title {
-  margin: 28px 0 28px;
+  margin: 25px 0 25px;
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 0.98;
@@ -493,21 +454,27 @@ em,
 }
 .hero-title .line > span {
   display: inline-block;
-  transform: translateY(110%);
-  transition: transform 1.2s var(--ease);
 }
-.is-loaded .hero-title .line > span {
-  transform: none;
+/* Headline slides up on first paint: pure CSS, no waiting on JS or the load event. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title .line > span {
+    animation: lineUp 1s var(--ease) both;
+  }
+  .hero-title .line:nth-child(2) > span {
+    animation-delay: 0.08s;
+  }
+  .hero-title .line:nth-child(3) > span {
+    animation-delay: 0.16s;
+  }
 }
-.is-loaded .hero-title .line:nth-child(2) > span {
-  transition-delay: 0.1s;
-}
-.is-loaded .hero-title .line:nth-child(3) > span {
-  transition-delay: 0.2s;
+@keyframes lineUp {
+  from {
+    transform: translateY(110%);
+  }
 }
 .hero-sub {
   max-width: 600px;
-  font-size: clamp(17px, 1.6vw, 20px);
+  font-size: clamp(17px, 1.6vw, 18px);
   color: var(--grey-1);
 }
 .hero-actions {
@@ -564,45 +531,10 @@ em,
   }
 }
 
-/* ---------- Marquee ---------- */
-.marquee {
-  border-block: 1px solid var(--line-dark);
-  overflow: hidden;
-  padding: 22px 0;
-  background: var(--black);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 36px;
-  align-items: center;
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-.marquee span {
-  font-size: clamp(18px, 2.2vw, 28px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  color: var(--grey-1);
-}
-.marquee i {
-  font-style: normal;
-  color: var(--grey-2);
-  font-size: 14px;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- Sections ---------- */
 .section {
   position: relative;
-  padding: clamp(88px, 12vw, 160px) 0;
+  padding: clamp(88px, 12vw, 120px) 0;
 }
 .section-invert {
   background: var(--paper);
@@ -815,21 +747,19 @@ em,
 .service {
   position: relative;
   display: grid;
-  grid-template-columns: 80px 1fr 40px;
+  grid-template-columns: 80px 1fr;
   gap: 24px;
   align-items: center;
   padding: 32px 0;
   border-bottom: 1px solid var(--line-light);
-  overflow: hidden;
   isolation: isolate;
-  transition:
-    padding 0.5s var(--ease),
-    color 0.5s var(--ease);
+  transition: color 0.5s var(--ease);
 }
 .service::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* Fill bleeds past the row so hover never moves the text. */
+  inset: 0 calc(-1 * min(24px, var(--gutter)));
   z-index: -1;
   background: var(--black);
   transform: scaleY(0);
@@ -838,7 +768,6 @@ em,
 }
 .service:hover {
   color: var(--white);
-  padding-inline: 24px;
 }
 .service:hover::before {
   transform: scaleY(1);
@@ -864,17 +793,9 @@ em,
 .service:hover p {
   color: var(--grey-1);
 }
-.service-arrow {
-  font-size: 26px;
-  justify-self: end;
-  transition: transform 0.5s var(--ease);
-}
-.service:hover .service-arrow {
-  transform: rotate(45deg);
-}
 @media (max-width: 640px) {
   .service {
-    grid-template-columns: 1fr 28px;
+    grid-template-columns: 1fr;
     gap: 12px;
   }
   .service-no {
@@ -1631,14 +1552,15 @@ em,
   .split-words .w {
     opacity: 1;
   }
-  .marquee-track {
-    animation: none;
-  }
 }
 
 /* ---------- Legal page ---------- */
 .legal {
   padding: calc(var(--header-h) + 80px) 0 120px;
+}
+/* Careers page: the section sits directly under the fixed header. */
+.page-careers .section {
+  padding-top: calc(var(--header-h) + 80px);
 }
 .legal .container {
   max-width: 820px;
@@ -1667,107 +1589,6 @@ em,
 .legal a {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* ---------- Circular scroll badge (nod to original site) ---------- */
-.circle-text {
-  position: relative;
-  width: 112px;
-  height: 112px;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-.circle-text svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: spin 18s linear infinite;
-}
-.circle-text text {
-  fill: var(--grey-1);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 3.1px;
-  text-transform: uppercase;
-}
-.circle-arrow {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--black);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  transition: transform 0.5s var(--ease);
-}
-.circle-text:hover .circle-arrow {
-  transform: translateY(4px);
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (max-width: 600px) {
-  .circle-text {
-    width: 88px;
-    height: 88px;
-  }
-  .circle-arrow {
-    width: 38px;
-    height: 38px;
-  }
-}
-
-/* ---------- Preloader ---------- */
-.preloader {
-  display: none;
-}
-.js .preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-  background: var(--black);
-  display: grid;
-  place-items: center;
-  transition:
-    transform 1s var(--ease-in-out) 0.15s,
-    visibility 0s 1.2s;
-}
-.preloader p {
-  font-size: clamp(22px, 3vw, 36px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  display: flex;
-  gap: 0.35em;
-  overflow: hidden;
-}
-.preloader span {
-  display: inline-block;
-  animation: preIn 0.8s var(--ease) both;
-}
-.preloader span:nth-child(2) {
-  animation-delay: 0.08s;
-}
-.preloader span:nth-child(3) {
-  animation-delay: 0.16s;
-}
-@keyframes preIn {
-  from {
-    transform: translateY(110%);
-  }
-}
-.is-loaded .preloader {
-  transform: translateY(-100%);
-  visibility: hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .preloader {
-    display: none;
-  }
 }
 
 /* File field label must not inherit floating-label positioning */
@@ -1848,9 +1669,6 @@ html.lenis body {
   background: var(--accent);
 }
 .link-arrow:hover {
-  color: var(--accent-hi);
-}
-.service:hover .service-arrow {
   color: var(--accent-hi);
 }
 .faq-list summary::after {
@@ -2230,42 +2048,16 @@ html.lenis body {
   }
 }
 
-/* ---------- Hero: dot-matrix field + blue glow ---------- */
+/* ---------- Hero: flowing market-lines canvas ---------- */
 .hero-canvas {
-  opacity: 0.5;
-}
-
-.hero-glow {
   position: absolute;
-  width: 900px;
-  height: 900px;
-  right: -220px;
-  top: -160px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(47, 128, 255, 0.2),
-    rgba(47, 128, 255, 0.05) 40%,
-    transparent 65%
-  );
-  animation: drift 18s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
 }
-@keyframes drift {
-  to {
-    transform: translate(-120px, 80px) scale(1.08);
-  }
-}
-@media (max-width: 700px) {
-  .hero-glow {
-    width: 560px;
-    height: 560px;
-    right: -260px;
-    top: -60px;
-  }
-}
-.circle-arrow {
-  background: var(--accent);
-  color: #fff;
+.hero-canvas {
+  opacity: 0.25;
 }
 
 /* ---------- Reveal: fade-up 20px (+ gentle blur on capable screens) ---------- */
@@ -2288,9 +2080,6 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow {
-    animation: none;
-  }
   .js .reveal:not(.is-in) {
     filter: none;
   }

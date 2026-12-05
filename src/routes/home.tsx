@@ -3,11 +3,10 @@ import type React from "react";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { useEffect } from "react";
 import { initInteractions } from "@/lib/interactions";
-import { LogoMark } from "@/components/Logo";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import stylesheet from "@/styles.css?url";
 
-// Shared `forms` Edge Function in the davfin Supabase project (see supabase/README in davfin).
-const FORMS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/forms`;
+import { FORMS_URL } from "@/lib/forms";
 
 export const meta: MetaFunction = () => [
   {
@@ -233,83 +232,11 @@ export default function Home() {
       <div className="progress" aria-hidden="true">
         <span></span>
       </div>{" "}
-      <div className="cursor" aria-hidden="true"></div>{" "}
-      <div className="preloader" aria-hidden="true">
-        <p>
-          <span className="thin">{"Pioneering"}</span> <span>{"Fintech"}</span>{" "}
-          <span className="thin">{"Solutions"}</span>
-        </p>
-      </div>{" "}
-      {/* ===================== HEADER ===================== */}{" "}
-      <header className="site-header" id="top">
-        <div className="container header-inner">
-          <a href="#top" className="brand" aria-label="DAV Fintech Solutions home">
-            <LogoMark className="brand-mark" />{" "}
-            <span className="brand-word">
-              {"DAV"}
-              <span className="thin">{"FIN"}</span>
-            </span>
-          </a>{" "}
-          <nav className="nav" aria-label="Primary">
-            <ul>
-              <li>
-                <a href="#solutions">{"Solutions"}</a>
-              </li>{" "}
-              <li>
-                <a href="#services">{"Services"}</a>
-              </li>{" "}
-              <li>
-                <a href="#approach">{"Approach"}</a>
-              </li>{" "}
-              <li>
-                <a href="#careers">{"Careers"}</a>
-              </li>{" "}
-              <li>
-                <a href="#faq">{"FAQ"}</a>
-              </li>
-            </ul>
-          </nav>{" "}
-          <a href="#contact" className="btn btn-light btn-sm header-cta magnetic">
-            {"Let’s talk"}
-          </a>{" "}
-          <button
-            className="menu-toggle"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Open menu"
-          >
-            <span></span>
-            <span></span>
-          </button>
-        </div>{" "}
-        <div className="mobile-menu" id="mobile-menu" hidden>
-          <ul>
-            <li>
-              <a href="#solutions">{"Solutions"}</a>
-            </li>{" "}
-            <li>
-              <a href="#services">{"Services"}</a>
-            </li>{" "}
-            <li>
-              <a href="#approach">{"Approach"}</a>
-            </li>{" "}
-            <li>
-              <a href="#careers">{"Careers"}</a>
-            </li>{" "}
-            <li>
-              <a href="#faq">{"FAQ"}</a>
-            </li>{" "}
-            <li>
-              <a href="#contact">{"Contact"}</a>
-            </li>
-          </ul>
-        </div>
-      </header>{" "}
+      {/* ===================== HEADER ===================== */} <SiteHeader home />{" "}
       <main id="main">
         {/* ===================== HERO ===================== */}{" "}
         <section className="hero" aria-labelledby="hero-title">
           <canvas className="hero-canvas" aria-hidden="true"></canvas>{" "}
-          <div className="hero-glow" aria-hidden="true"></div>{" "}
           <div className="container hero-inner">
             <p className="eyebrow reveal">
               <span className="dot"></span>
@@ -335,7 +262,7 @@ export default function Home() {
               }
             </p>{" "}
             <div className="hero-actions reveal" style={{ "--d": ".65s" } as React.CSSProperties}>
-              <a href="#contact" className="btn btn-light magnetic">
+              <a href="#contact" className="btn btn-light">
                 {"Start a project "}
                 <span className="arrow" aria-hidden="true">
                   {"→"}
@@ -354,46 +281,9 @@ export default function Home() {
               <span className="mono">{"// Brokerage"}</span>{" "}
               <span className="mono">{"// Prop Trading"}</span>{" "}
               <span className="mono">{"// Fintech"}</span>
-            </div>{" "}
-            <a href="#solutions" className="circle-text" aria-label="Scroll to solutions">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <defs>
-                  <path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
-                </defs>
-                <text>
-                  <textPath href="#circ">{"Scroll down · Scroll down · "}</textPath>
-                </text>
-              </svg>{" "}
-              <span className="circle-arrow" aria-hidden="true">
-                {"↓"}
-              </span>
-            </a>
+            </div>
           </div>
         </section>{" "}
-        {/* ===================== MARQUEE ===================== */}{" "}
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            <span>{"Instant Deposits & Withdrawals"}</span>
-            <i>{"✦"}</i> <span>{"Trading Platform Integration"}</span>
-            <i>{"✦"}</i> <span>{"Forex CRM"}</span>
-            <i>{"✦"}</i> <span>{"Prop Challenge Engine"}</span>
-            <i>{"✦"}</i> <span>{"Risk & Dealing Tools"}</span>
-            <i>{"✦"}</i> <span>{"Payments Orchestration"}</span>
-            <i>{"✦"}</i> <span>{"KYC / AML"}</span>
-            <i>{"✦"}</i> <span>{"Client Portals"}</span>
-            <i>{"✦"}</i> <span>{"Data & BI"}</span>
-            <i>{"✦"}</i> <span>{"Instant Deposits & Withdrawals"}</span>
-            <i>{"✦"}</i> <span>{"Trading Platform Integration"}</span>
-            <i>{"✦"}</i> <span>{"Forex CRM"}</span>
-            <i>{"✦"}</i> <span>{"Prop Challenge Engine"}</span>
-            <i>{"✦"}</i> <span>{"Risk & Dealing Tools"}</span>
-            <i>{"✦"}</i> <span>{"Payments Orchestration"}</span>
-            <i>{"✦"}</i> <span>{"KYC / AML"}</span>
-            <i>{"✦"}</i> <span>{"Client Portals"}</span>
-            <i>{"✦"}</i> <span>{"Data & BI"}</span>
-            <i>{"✦"}</i>
-          </div>
-        </div>{" "}
         {/* ===================== INTRO / STATEMENT ===================== */}{" "}
         <section className="section statement" aria-label="About Davfin">
           <div className="container">
@@ -557,9 +447,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"02"}</span>
@@ -571,9 +458,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"03"}</span>
@@ -585,9 +469,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"04"}</span>
@@ -599,9 +480,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"05"}</span>
@@ -616,9 +494,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"06"}</span>
@@ -630,9 +505,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"07"}</span>
@@ -644,9 +516,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>{" "}
               <li className="service reveal">
                 <span className="service-no">{"08"}</span>
@@ -658,9 +527,6 @@ export default function Home() {
                     }
                   </p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">
-                  {"↗"}
-                </span>
               </li>
             </ol>
           </div>
@@ -678,7 +544,7 @@ export default function Home() {
               <p className="section-lead reveal">
                 {"A proven delivery model that keeps you informed and in control at every stage."}
               </p>{" "}
-              <a href="#contact" className="btn btn-light magnetic reveal">
+              <a href="#contact" className="btn btn-light reveal">
                 {"Plan your launch "}
                 <span className="arrow" aria-hidden="true">
                   {"→"}
@@ -796,190 +662,12 @@ export default function Home() {
             </div>
           </div>
         </section>{" "}
-        {/* ===================== CAREERS ===================== */}{" "}
-        <section className="section section-invert" id="careers" aria-labelledby="careers-title">
-          <div className="container careers">
-            <div className="careers-intro">
-              <p className="kicker reveal">{"05 — Join our team"}</p>{" "}
-              <h2 id="careers-title" className="section-title reveal">
-                {"Build the future of "}
-                <em>{"trading technology."}</em>
-              </h2>{" "}
-              <p className="section-lead reveal">
-                {
-                  "We’re always looking for curious engineers, designers and finance specialists who care about craft. Share your profile and we’ll reach out when the right role opens."
-                }
-              </p>{" "}
-              <ul className="roles reveal" aria-label="Areas we hire for">
-                <li>
-                  <span>{"Engineering"}</span>
-                  <small>{"Backend · Frontend · Mobile"}</small>
-                </li>{" "}
-                <li>
-                  <span>{"Platform & DevOps"}</span>
-                  <small>{"Cloud · SRE · Security"}</small>
-                </li>{" "}
-                <li>
-                  <span>{"Product & Design"}</span>
-                  <small>{"PM · UX · UI"}</small>
-                </li>{" "}
-                <li>
-                  <span>{"Trading & Risk"}</span>
-                  <small>{"Dealing · Quant · Analytics"}</small>
-                </li>{" "}
-                <li>
-                  <span>{"Client Success"}</span>
-                  <small>{"Onboarding · Support"}</small>
-                </li>{" "}
-                <li>
-                  <span>{"Sales & Partnerships"}</span>
-                  <small>{"BD · Account Management"}</small>
-                </li>
-              </ul>{" "}
-              <ul className="perks reveal">
-                <li>{"Remote-friendly culture"}</li> <li>{"Learning & certification budget"}</li>{" "}
-                <li>{"Ownership from day one"}</li> <li>{"Real impact on live markets"}</li>
-              </ul>
-            </div>{" "}
-            <form
-              className="form form-light card reveal"
-              id="careers-form"
-              noValidate
-              data-type="careers"
-              data-endpoint={`${FORMS_URL}/careers`}
-              aria-labelledby="careers-form-title"
-            >
-              <h3 id="careers-form-title" className="form-title">
-                {"Share your profile"}
-              </h3>{" "}
-              <div className="hp" aria-hidden="true">
-                <label>
-                  {"Leave this field empty"}
-                  <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
-                </label>
-              </div>{" "}
-              <div className="form-row">
-                <div className="field">
-                  <input
-                    id="c-name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    placeholder=" "
-                  />
-                  <label htmlFor="c-name">{"Full name *"}</label>
-                  <span className="err" aria-live="polite"></span>
-                </div>{" "}
-                <div className="field">
-                  <input
-                    id="c-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder=" "
-                  />
-                  <label htmlFor="c-email">{"Email *"}</label>
-                  <span className="err" aria-live="polite"></span>
-                </div>
-              </div>{" "}
-              <div className="form-row">
-                <div className="field">
-                  <input id="c-phone" name="phone" type="tel" autoComplete="tel" placeholder=" " />
-                  <label htmlFor="c-phone">{"Phone"}</label>
-                  <span className="err"></span>
-                </div>{" "}
-                <div className="field">
-                  <input
-                    id="c-location"
-                    name="location"
-                    type="text"
-                    autoComplete="address-level2"
-                    placeholder=" "
-                  />
-                  <label htmlFor="c-location">{"City / Country"}</label>
-                  <span className="err"></span>
-                </div>
-              </div>{" "}
-              <div className="form-row">
-                <div className="field select">
-                  <select id="c-area" name="area" required defaultValue="">
-                    <option value="" disabled hidden></option> <option>{"Engineering"}</option>
-                    <option>{"Platform & DevOps"}</option>
-                    <option>{"Product & Design"}</option> <option>{"Trading & Risk"}</option>
-                    <option>{"Client Success"}</option>
-                    <option>{"Sales & Partnerships"}</option>
-                    <option>{"Other"}</option>
-                  </select>
-                  <label htmlFor="c-area">{"Area of interest *"}</label>
-                  <span className="err" aria-live="polite"></span>
-                </div>{" "}
-                <div className="field select">
-                  <select id="c-exp" name="experience" required defaultValue="">
-                    <option value="" disabled hidden></option> <option>{"0–2 years"}</option>
-                    <option>{"3–5 years"}</option>
-                    <option>{"6–9 years"}</option>
-                    <option>{"10+ years"}</option>
-                  </select>
-                  <label htmlFor="c-exp">{"Experience *"}</label>
-                  <span className="err" aria-live="polite"></span>
-                </div>
-              </div>{" "}
-              <div className="field">
-                <input id="c-link" name="linkedin" type="url" placeholder=" " />
-                <label htmlFor="c-link">{"LinkedIn or portfolio URL"}</label>
-                <span className="err" aria-live="polite"></span>
-              </div>{" "}
-              <div className="field file">
-                <label htmlFor="c-cv" className="file-label">
-                  <span className="file-icon" aria-hidden="true">
-                    {"↑"}
-                  </span>{" "}
-                  <span className="file-text">
-                    <strong>{"Upload CV"}</strong> <small>{"PDF, DOC or DOCX · max 5 MB"}</small>
-                  </span>
-                </label>{" "}
-                <input
-                  id="c-cv"
-                  name="cv"
-                  type="file"
-                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                />{" "}
-                <span className="err" aria-live="polite"></span>
-              </div>{" "}
-              <div className="field">
-                <textarea id="c-msg" name="message" rows={3} placeholder=" " />
-                <label htmlFor="c-msg">{"Tell us about yourself"}</label>
-                <span className="err"></span>
-              </div>{" "}
-              <label className="check">
-                <input type="checkbox" name="consent" required />
-                <span>
-                  {
-                    "I agree that DAV Fintech Solutions may store my profile for recruitment purposes, as described in the "
-                  }
-                  <a href="privacy.html">{"privacy policy"}</a>
-                  {". *"}
-                </span>
-              </label>{" "}
-              <span className="err consent-err" aria-live="polite"></span>{" "}
-              <button type="submit" className="btn btn-dark btn-block">
-                {"Submit profile "}
-                <span className="arrow" aria-hidden="true">
-                  {"→"}
-                </span>
-              </button>{" "}
-              <p className="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </section>{" "}
         {/* ===================== FAQ ===================== */}{" "}
         <section className="section" id="faq" aria-labelledby="faq-title">
           <div className="container">
             <div className="faq" data-corners="">
               <header className="section-head">
-                <p className="kicker reveal">{"06 — FAQ"}</p>{" "}
+                <p className="kicker reveal">{"05 — FAQ"}</p>{" "}
                 <h2 id="faq-title" className="section-title reveal">
                   {"Questions, "}
                   <em>{"answered."}</em>
@@ -1028,7 +716,7 @@ export default function Home() {
         <section className="section contact" id="contact" aria-labelledby="contact-title">
           <div className="container contact-inner">
             <div className="contact-intro">
-              <p className="kicker reveal">{"07 — Contact"}</p>{" "}
+              <p className="kicker reveal">{"06 — Contact"}</p>{" "}
               <h2 id="contact-title" className="section-title big reveal">
                 {"Let’s build "}
                 <em>{"something great."}</em>
@@ -1175,7 +863,7 @@ export default function Home() {
                 </span>
               </label>{" "}
               <span className="err consent-err" aria-live="polite"></span>{" "}
-              <button type="submit" className="btn btn-light btn-block magnetic">
+              <button type="submit" className="btn btn-light btn-block">
                 {"Send enquiry "}
                 <span className="arrow" aria-hidden="true">
                   {"→"}
@@ -1186,93 +874,7 @@ export default function Home() {
           </div>
         </section>
       </main>{" "}
-      {/* ===================== FOOTER ===================== */}{" "}
-      <footer className="site-footer">
-        <div className="container">
-          <div className="footer-cta">
-            <p className="footer-big">
-              {"Ready when "}
-              <em>{"the market is."}</em>
-            </p>{" "}
-            <a href="#contact" className="btn btn-light magnetic">
-              {"Get in touch "}
-              <span className="arrow" aria-hidden="true">
-                {"→"}
-              </span>
-            </a>
-          </div>{" "}
-          <div className="footer-grid">
-            <div>
-              <a href="#top" className="brand" aria-label="DAV Fintech Solutions home">
-                <LogoMark className="brand-mark" />
-                <span className="brand-word">
-                  {"DAV"}
-                  <span className="thin">{"FIN"}</span>
-                </span>
-              </a>{" "}
-              <p className="footer-note">
-                {
-                  "DAV Fintech Solutions. Pioneering technology for brokers, prop firms and fintech."
-                }
-                <br />
-                {"Dubai, UAE"}
-              </p>
-            </div>{" "}
-            <nav aria-label="Footer — Solutions">
-              <h4>{"Solutions"}</h4>
-              <ul>
-                <li>
-                  <a href="#solutions">{"Brokers"}</a>
-                </li>
-                <li>
-                  <a href="#solutions">{"Prop firms"}</a>
-                </li>
-                <li>
-                  <a href="#solutions">{"Fintech"}</a>
-                </li>
-              </ul>
-            </nav>{" "}
-            <nav aria-label="Footer — Company">
-              <h4>{"Company"}</h4>
-              <ul>
-                <li>
-                  <a href="#approach">{"Approach"}</a>
-                </li>
-                <li>
-                  <a href="#careers">{"Careers"}</a>
-                </li>
-                <li>
-                  <a href="#contact">{"Contact"}</a>
-                </li>
-              </ul>
-            </nav>{" "}
-            <nav aria-label="Footer — Legal">
-              <h4>{"Legal"}</h4>
-              <ul>
-                <li>
-                  <a href="privacy.html">{"Privacy policy"}</a>
-                </li>
-                <li>
-                  <a href="privacy.html#cookies">{"Cookies"}</a>
-                </li>
-              </ul>
-            </nav>
-          </div>{" "}
-          <div className="footer-bottom">
-            <p>
-              {"© "}
-              <span id="year">{"2026"}</span>
-              {" DAV Fintech Solutions. All rights reserved."}
-            </p>{" "}
-            <a href="#top" className="mono back-top">
-              {"Back to top ↑"}
-            </a>
-          </div>
-        </div>{" "}
-        <div className="footer-wordmark" aria-hidden="true">
-          {"DAVFIN"}
-        </div>
-      </footer>{" "}
+      <SiteFooter home /> {/* ===================== FOOTER ===================== */}{" "}
     </>
   );
 }

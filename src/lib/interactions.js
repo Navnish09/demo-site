@@ -13,16 +13,8 @@ export function initInteractions() {
   const doc = document.documentElement;
   doc.classList.add("js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-
-  const markLoaded = () =>
-    setTimeout(() => document.body.classList.add("is-loaded"), reduceMotion ? 0 : 700);
-  if (document.readyState === "complete") markLoaded();
-  else window.addEventListener("load", markLoaded);
-  // Fallback in case 'load' is slow (fonts / third-party)
-  setTimeout(() => document.body.classList.add("is-loaded"), 2500);
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
@@ -232,48 +224,6 @@ export function initInteractions() {
       card.style.removeProperty("--my");
     });
   });
-
-  /* ---------- Custom cursor + magnetic buttons ---------- */
-  if (finePointer && !reduceMotion) {
-    const cursor = $(".cursor");
-    let cx = -100,
-      cy = -100,
-      tx = -100,
-      ty = -100;
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        tx = e.clientX;
-        ty = e.clientY;
-        cursor.classList.add("is-active");
-      },
-      { passive: true },
-    );
-    document.addEventListener("pointerleave", () => cursor.classList.remove("is-active"));
-    const loop = () => {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      const s = cursor.offsetWidth / 2;
-      cursor.style.transform = `translate3d(${cx - s}px, ${cy - s}px, 0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-    $$("a, button, summary, .service, label").forEach((el) => {
-      el.addEventListener("pointerenter", () => cursor.classList.add("is-hover"));
-      el.addEventListener("pointerleave", () => cursor.classList.remove("is-hover"));
-    });
-    $$(".magnetic").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        btn.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
-    });
-  }
 
   /* ---------- Hero canvas: flowing market lines ---------- */
   const canvas = $(".hero-canvas");
