@@ -126,13 +126,13 @@ export function initInteractions() {
   );
 
   /* ---------- Auto-stagger grouped reveals ---------- */
-  $$(".solutions, .why-grid, .services, .stats, .steps, .faq-list, .roles, .contact-list").forEach(
-    (group) => {
-      $$(":scope > .reveal", group).forEach((el, i) =>
-        el.style.setProperty("--d", `${Math.min(i, 8) * 0.08}s`),
-      );
-    },
-  );
+  $$(
+    ".solutions, .why-grid, .svc-groups, .svc-group-stack, .stats, .steps, .faq-list, .roles, .contact-list",
+  ).forEach((group) => {
+    $$(":scope > .reveal", group).forEach((el, i) =>
+      el.style.setProperty("--d", `${Math.min(i, 8) * 0.08}s`),
+    );
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const revealObs = new IntersectionObserver(
@@ -352,116 +352,264 @@ export function initInteractions() {
     draw(performance.now());
   }
 
-  /* ---------- Blue glyph art inside solution cards ---------- */
-  // Each card's illustration is drawn from characters that slowly flicker.
-  const GLYPHS = "$#%@&KXWMB08*+=";
-  const SHAPES = {
-    // Rising bar chart for brokers
-    bars: (x, y) => {
-      const cols = [0.38, 0.55, 0.48, 0.72, 0.62, 0.9];
-      const i = Math.floor(((x + 0.9) / 1.8) * cols.length);
-      if (i < 0 || i >= cols.length) return false;
-      const local = (((x + 0.9) / 1.8) * cols.length) % 1;
-      return local > 0.18 && local < 0.82 && (1 - y) / 2 < cols[i] && y < 0.95;
-    },
-    // Five-point star for prop firm "funded trader" rewards
-    star: (() => {
-      const pts = Array.from({ length: 10 }, (_, i) => {
-        const r = i % 2 ? 0.4 : 0.95,
-          a = -Math.PI / 2 + (i * Math.PI) / 5;
-        return [Math.cos(a) * r, Math.sin(a) * r + 0.06];
+  /* ---------- Line-diagram art inside solution cards ---------- */
+  // Each card gets a quiet, schematic drawing of what the solution does.
+  const BLUE = "47,128,255";
+  const MONO = '500 9px "JetBrains Mono", ui-monospace, monospace';
+  const dotGrid = (g, w, h) => {
+    g.fillStyle = "rgba(255,255,255,.07)";
+    for (let y = 8; y < h; y += 16) for (let x = 8; x < w; x += 16) g.fillRect(x, y, 1, 1);
+  };
+  const dashed = (g, x1, y1, x2, y2, color) => {
+    g.setLineDash([3, 4]);
+    g.strokeStyle = color;
+    g.beginPath();
+    g.moveTo(x1, y1);
+    g.lineTo(x2, y2);
+    g.stroke();
+    g.setLineDash([]);
+  };
+  const ART = {
+    // Candlestick chart with a live "last price" tag (brokers)
+    candles: (g, w, h, t) => {
+      const closes = [0.3, 0.36, 0.33, 0.42, 0.4, 0.48, 0.45, 0.52, 0.58, 0.54, 0.62, 0.6, 0.68];
+      closes.push(0.72 + Math.sin(t * 0.0015) * 0.035);
+      const x0 = w * 0.08,
+        x1 = w * 0.76,
+        step = (x1 - x0) / closes.length,
+        bw = Math.min(10, step * 0.5);
+      const py = (v) => h - 20 - ((v - 0.18) / 0.66) * (h - 40);
+      let open = 0.26;
+      closes.forEach((c, i) => {
+        const x = Math.round(x0 + step * (i + 0.5)) + 0.5;
+        const up = c >= open,
+          last = i === closes.length - 1;
+        const hi = Math.max(open, c) + 0.03 + (i % 3) * 0.015,
+          lo = Math.min(open, c) - 0.025 - ((i + 1) % 3) * 0.012;
+        const stroke = last ? `rgba(${BLUE},.9)` : `rgba(255,255,255,${up ? 0.55 : 0.32})`;
+        g.strokeStyle = stroke;
+        g.beginPath();
+        g.moveTo(x, py(hi));
+        g.lineTo(x, py(lo));
+        g.stroke();
+        const top = py(Math.max(open, c)),
+          bh = Math.max(2, py(Math.min(open, c)) - top);
+        g.fillStyle = last ? `rgba(${BLUE},.35)` : up ? "rgba(255,255,255,.16)" : "#0b0b0b";
+        g.fillRect(x - bw / 2, top, bw, bh);
+        g.strokeRect(x - bw / 2, top, bw, bh);
+        open = c;
       });
-      return (x, y) => {
-        // even-odd point-in-polygon
-        let inside = false;
-        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-          const [xi, yi] = pts[i],
-            [xj, yj] = pts[j];
-          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      const y = Math.round(py(open)) + 0.5,
+        lx = x0 + step * (closes.length - 0.5) + bw;
+      dashed(g, lx, y, w - 52, y, `rgba(${BLUE},.55)`);
+      g.fillStyle = `rgb(${BLUE})`;
+      g.fillRect(w - 50, y - 8, 46, 16);
+      g.fillStyle = "#fff";
+      g.font = MONO;
+      g.textBaseline = "middle";
+      g.fillText((1.08 + open * 0.01).toFixed(4), w - 45, y + 0.5);
+    },
+    // Evaluation track: equity curve clears the target above the drawdown floor (prop firms)
+    challenge: (g, w, h, t, p) => {
+      const pts = [
+        [0, 0.5],
+        [0.08, 0.46],
+        [0.16, 0.37],
+        [0.24, 0.42],
+        [0.32, 0.31],
+        [0.4, 0.35],
+        [0.48, 0.49],
+        [0.56, 0.45],
+        [0.64, 0.58],
+        [0.72, 0.63],
+        [0.8, 0.76],
+        [0.88, 0.73],
+        [1, 0.84],
+      ];
+      const target = 0.7,
+        floor = 0.2;
+      const X = (v) => w * 0.06 + v * w * 0.88,
+        Y = (v) => h - 18 - v * (h - 36);
+      g.font = MONO;
+      g.textBaseline = "bottom";
+      dashed(g, X(0), Y(target), X(1), Y(target), `rgba(${BLUE},.5)`);
+      dashed(g, X(0), Y(floor), X(1), Y(floor), "rgba(255,255,255,.22)");
+      dashed(g, X(0), Y(0.5), X(1), Y(0.5), "rgba(255,255,255,.08)");
+      g.fillStyle = `rgba(${BLUE},.85)`;
+      g.fillText("TARGET +8%", X(0), Y(target) - 4);
+      g.fillStyle = "rgba(255,255,255,.4)";
+      g.fillText("MAX DD", X(0), Y(floor) - 4);
+      // Where the curve first crosses the target
+      let cx = 1;
+      for (let i = 1; i < pts.length; i++)
+        if (pts[i][1] >= target) {
+          const [ax, ay] = pts[i - 1],
+            [bx, by] = pts[i];
+          cx = ax + ((target - ay) / (by - ay)) * (bx - ax);
+          break;
         }
-        return inside;
+      const path = (from, to, color, width) => {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.lineJoin = "round";
+        g.beginPath();
+        let started = false;
+        for (let i = 0; i < pts.length; i++) {
+          const [ax, ay] = pts[i];
+          if (ax < from || ax > to) {
+            if (i > 0 && pts[i - 1][0] < to && ax > to) {
+              const [px, py] = pts[i - 1],
+                k = (to - px) / (ax - px);
+              g.lineTo(X(to), Y(py + (ay - py) * k));
+            }
+            continue;
+          }
+          if (!started && i > 0 && from > pts[i - 1][0]) {
+            const [px, py] = pts[i - 1],
+              k = (from - px) / (ax - px);
+            g.moveTo(X(from), Y(py + (ay - py) * k));
+            started = true;
+          }
+          started ? g.lineTo(X(ax), Y(ay)) : g.moveTo(X(ax), Y(ay));
+          started = true;
+        }
+        g.stroke();
+        g.lineWidth = 1;
       };
-    })(),
-    // Coin with a plus for fintech / payments
-    ring: (x, y) => {
-      const r = Math.hypot(x, y);
-      return (
-        (r > 0.62 && r < 0.9) ||
-        (Math.abs(x) < 0.1 && Math.abs(y) < 0.42) ||
-        (Math.abs(y) < 0.1 && Math.abs(x) < 0.42)
-      );
+      path(0, Math.min(p, cx), "rgba(255,255,255,.7)", 1.25);
+      if (p > cx) {
+        path(cx, p, `rgba(${BLUE},.95)`, 1.5);
+        const x = X(cx),
+          y = Y(target),
+          r = 7 + Math.sin(t * 0.003) * 2.5;
+        g.fillStyle = `rgb(${BLUE})`;
+        g.beginPath();
+        g.arc(x, y, 3.5, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = `rgba(${BLUE},.45)`;
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.stroke();
+        g.fillStyle = "rgba(255,255,255,.75)";
+        g.textBaseline = "top";
+        g.fillText("FUNDED", x + 8, y + 8);
+      }
+    },
+    // Multi-PSP routing: deposit fans out to three gateways and settles (payments)
+    routing: (g, w, h, t) => {
+      const src = [w * 0.12, h / 2],
+        dst = [w * 0.88, h / 2];
+      const psps = [0.24, 0.5, 0.76].map((k) => [w / 2, 14 + k * (h - 28)]);
+      const curve = (a, b) => [a, [(a[0] + b[0]) / 2, a[1]], [(a[0] + b[0]) / 2, b[1]], b];
+      const at = ([a, c1, c2, b], u) => {
+        const m = 1 - u;
+        return [0, 1].map(
+          (k) =>
+            m * m * m * a[k] + 3 * m * m * u * c1[k] + 3 * m * u * u * c2[k] + u * u * u * b[k],
+        );
+      };
+      const stroke = ([a, c1, c2, b], color, width) => {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.beginPath();
+        g.moveTo(...a);
+        g.bezierCurveTo(...c1, ...c2, ...b);
+        g.stroke();
+        g.lineWidth = 1;
+      };
+      const ACTIVE = 0;
+      psps.forEach((q, i) => {
+        if (i === ACTIVE) return;
+        stroke(curve(src, q), "rgba(255,255,255,.2)", 1);
+        stroke(curve(q, dst), "rgba(255,255,255,.2)", 1);
+      });
+      const legs = [curve(src, psps[ACTIVE]), curve(psps[ACTIVE], dst)];
+      legs.forEach((l) => stroke(l, `rgba(${BLUE},.75)`, 1.25));
+      psps.forEach(([x, y], i) => {
+        g.fillStyle = i === ACTIVE ? `rgba(${BLUE},.3)` : "#0b0b0b";
+        g.strokeStyle = i === ACTIVE ? `rgb(${BLUE})` : "rgba(255,255,255,.45)";
+        g.fillRect(x - 6, y - 6, 12, 12);
+        g.strokeRect(x - 5.5, y - 5.5, 11, 11);
+      });
+      g.font = MONO;
+      g.textBaseline = "middle";
+      g.fillStyle = "rgba(255,255,255,.4)";
+      g.textAlign = "center";
+      ["PSP A", "PSP B", "PSP C"].forEach((s, i) => g.fillText(s, psps[i][0], psps[i][1] - 13));
+      [src, dst].forEach(([x, y], i) => {
+        g.fillStyle = "#0b0b0b";
+        g.strokeStyle = i ? `rgb(${BLUE})` : "rgba(255,255,255,.7)";
+        g.beginPath();
+        g.arc(x, y, 5, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        if (i) {
+          g.strokeStyle = `rgba(${BLUE},.35)`;
+          g.beginPath();
+          g.arc(x, y, 10, 0, Math.PI * 2);
+          g.stroke();
+        }
+      });
+      g.textBaseline = "top";
+      g.fillStyle = "rgba(255,255,255,.45)";
+      g.textAlign = "center";
+      g.fillText("DEPOSIT", src[0], src[1] + 14);
+      g.fillText("SETTLED", dst[0], dst[1] + 16);
+      g.textAlign = "start";
+      // Packet travelling the active route
+      const u = (t / 1800) % 2 || 0.6;
+      const [x, y] = at(legs[Math.floor(u)], u % 1);
+      g.fillStyle = `rgba(${BLUE},.22)`;
+      g.beginPath();
+      g.arc(x, y, 7, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#7fb0ff";
+      g.beginPath();
+      g.arc(x, y, 3, 0, Math.PI * 2);
+      g.fill();
     },
   };
-  $$("canvas.glyph").forEach((cv) => {
-    const shape = SHAPES[cv.dataset.shape] || SHAPES.ring;
+  $$("canvas.card-canvas").forEach((cv) => {
+    const art = ART[cv.dataset.art] || ART.routing;
     const g = cv.getContext("2d");
-    let cells = [],
-      W = 0,
+    let W = 0,
       H = 0,
-      gRaf = 0,
-      onScreen = false,
-      last = 0;
-    const CW = 8,
-      CH = 10;
-    const build = () => {
+      raf = 0,
+      last = 0,
+      start = 0;
+    const size = () => {
       const d = Math.min(window.devicePixelRatio || 1, 2);
       W = cv.clientWidth;
       H = cv.clientHeight;
       cv.width = W * d;
       cv.height = H * d;
       g.setTransform(d, 0, 0, d, 0, 0);
-      const size = Math.min(W, H) * 0.92,
-        ox = (W - size) / 2,
-        oy = (H - size) / 2;
-      cells = [];
-      for (let y = oy; y < oy + size; y += CH)
-        for (let x = ox; x < ox + size; x += CW) {
-          const nx = ((x - ox) / size) * 2 - 1,
-            ny = ((y - oy) / size) * 2 - 1;
-          if (shape(nx, ny))
-            cells.push({
-              x,
-              y,
-              c: GLYPHS[(Math.random() * GLYPHS.length) | 0],
-              a: 0.45 + Math.random() * 0.55,
-            });
-        }
     };
-    const paint = () => {
+    const paint = (t) => {
       g.clearRect(0, 0, W, H);
-      g.font = '500 9px "JetBrains Mono", ui-monospace, monospace';
-      g.textBaseline = "top";
-      cells.forEach((p) => {
-        g.fillStyle = `rgba(47,128,255,${p.a})`;
-        g.fillText(p.c, p.x, p.y);
-      });
+      dotGrid(g, W, H);
+      // Draw-in progress (0→1) for art that reveals itself; static art ignores it
+      const p = reduceMotion ? 1 : Math.min(1, (t - start) / 1800);
+      art(g, W, H, reduceMotion ? 0 : t, 1 - Math.pow(1 - p, 3));
     };
     const tick = (t) => {
-      if (t - last > 90) {
-        // ~11 fps flicker keeps it calm
+      if (!start) start = t;
+      if (t - last > 33) {
         last = t;
-        for (let i = 0; i < Math.max(2, cells.length * 0.04); i++) {
-          const p = cells[(Math.random() * cells.length) | 0];
-          if (p) {
-            p.c = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-            p.a = 0.45 + Math.random() * 0.55;
-          }
-        }
-        paint();
+        paint(t);
       }
-      if (onScreen) gRaf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    build();
-    paint();
+    size();
+    paint(0);
     new ResizeObserver(() => {
-      build();
-      paint();
+      size();
+      paint(last);
     }).observe(cv);
     if (!reduceMotion) {
       new IntersectionObserver(([en]) => {
-        onScreen = en.isIntersecting;
-        cancelAnimationFrame(gRaf);
-        if (onScreen) gRaf = requestAnimationFrame(tick);
+        cancelAnimationFrame(raf);
+        if (en.isIntersecting) raf = requestAnimationFrame(tick);
       }).observe(cv);
     }
   });

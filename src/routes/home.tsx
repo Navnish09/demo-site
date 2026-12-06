@@ -338,7 +338,7 @@ export default function Home() {
                   <span className="mono card-no">{"S/01"}</span>
                 </header>{" "}
                 <div className="card-art" aria-hidden="true">
-                  <canvas className="glyph" data-shape="bars"></canvas>
+                  <canvas className="card-canvas" data-art="candles"></canvas>
                 </div>{" "}
                 <p>
                   {
@@ -364,7 +364,7 @@ export default function Home() {
                   <span className="mono card-no">{"S/02"}</span>
                 </header>{" "}
                 <div className="card-art" aria-hidden="true">
-                  <canvas className="glyph" data-shape="star"></canvas>
+                  <canvas className="card-canvas" data-art="challenge"></canvas>
                 </div>{" "}
                 <p>
                   {
@@ -394,7 +394,7 @@ export default function Home() {
                   <span className="mono card-no">{"S/03"}</span>
                 </header>{" "}
                 <div className="card-art" aria-hidden="true">
-                  <canvas className="glyph" data-shape="ring"></canvas>
+                  <canvas className="card-canvas" data-art="routing"></canvas>
                 </div>{" "}
                 <p>
                   {
@@ -418,7 +418,7 @@ export default function Home() {
           </div>
         </section>{" "}
         {/* ===================== SERVICES ===================== */}{" "}
-        <section className="section section-invert" id="services" aria-labelledby="services-title">
+        <section className="section" id="services" aria-labelledby="services-title">
           <div className="container">
             <header className="section-head">
               <p className="kicker reveal">{"02 — Services"}</p>{" "}
@@ -428,103 +428,154 @@ export default function Home() {
               </h2>{" "}
               <p className="section-lead reveal">
                 {
-                  "Take a single module or the full stack. Every component is API-first and plays well with the tools you already use."
+                  "One payments core, seven supporting modules. Take a single module or the full stack — everything is API-first and works with the tools you already use."
                 }
               </p>
             </header>{" "}
-            <ol className="services">
-              <li className="service reveal">
-                <span className="service-no">{"01"}</span>
-                <div>
-                  <h3>{"Trading Platform Integration"}</h3>
-                  <p>
-                    {
-                      "Connect leading trading platforms, bridges and liquidity providers with low-latency, fault-tolerant infrastructure."
-                    }
-                  </p>
+            <article
+              className="svc-core card card-spot is-featured reveal"
+              aria-labelledby="svc-core-title"
+            >
+              <div className="svc-core-body">
+                <p className="mono svc-label">{"Where we start"}</p>
+                <h3 id="svc-core-title">
+                  {"Instant Payments & Secure Gateways "}
+                  <span className="badge">{"Core"}</span>
+                </h3>
+                <p>
+                  {
+                    "Instant deposits and withdrawals through clean merchants and vetted gateways, so your clients are funded in seconds and paid out without friction."
+                  }
+                </p>
+              </div>{" "}
+              <ul className="ticks svc-core-ticks">
+                <li>{"Multi-PSP routing & failover"}</li>{" "}
+                <li>{"Instant deposits & withdrawals"}</li> <li>{"Automated reconciliation"}</li>
+              </ul>{" "}
+              <a href="#contact" className="card-foot svc-core-foot" data-enquiry="Fintech">
+                <span>{"Talk to us about payments"}</span>
+                <span className="chip-arrow" aria-hidden="true">
+                  {"→"}
+                </span>
+              </a>
+            </article>{" "}
+            <div className="svc-groups">
+              <div className="svc-group reveal">
+                <h3 className="mono svc-label">{"Trade & operate"}</h3>
+                <ul>
+                  <li className="svc-item">
+                    <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 7h12m0 0-3-3m3 3-3 3M20 17H8m0 0 3-3m-3 3 3 3" />
+                    </svg>
+                    <div>
+                      <h4>{"Trading Platform Integration"}</h4>
+                      <p>
+                        {
+                          "Connect trading platforms, bridges and liquidity providers on low-latency, fault-tolerant infrastructure."
+                        }
+                      </p>
+                    </div>
+                  </li>
+                  <li className="svc-item">
+                    <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 5h16v14H4zM4 10h16M9 10v9" />
+                    </svg>
+                    <div>
+                      <h4>{"CRM & Back Office"}</h4>
+                      <p>
+                        {
+                          "Sales, retention, compliance and finance working from one source of truth, with automation built in."
+                        }
+                      </p>
+                    </div>
+                  </li>
+                  <li className="svc-item">
+                    <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 17l5-5 4 4 8-8M15 8h5v5" />
+                    </svg>
+                    <div>
+                      <h4>{"Risk Management & Dealing"}</h4>
+                      <p>
+                        {
+                          "Real-time exposure, A/B-book routing insight, alerts and reporting that protect your bottom line."
+                        }
+                      </p>
+                    </div>
+                  </li>
+                  <li className="svc-item">
+                    <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8" />
+                    </svg>
+                    <div>
+                      <h4>{"Prop Challenge Engine"}</h4>
+                      <p>
+                        {
+                          "Configurable evaluations, rule engines, account provisioning and payouts — fully white-labelled."
+                        }
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>{" "}
+              <div className="svc-group-stack">
+                <div className="svc-group reveal">
+                  <h3 className="mono svc-label">{"Comply & verify"}</h3>
+                  <ul>
+                    <li className="svc-item">
+                      <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4" />
+                      </svg>
+                      <div>
+                        <h4>{"Compliance & KYC"}</h4>
+                        <p>
+                          {
+                            "Automated onboarding, document verification, screening and audit trails aligned with regulators."
+                          }
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>{" "}
+                <div className="svc-group reveal">
+                  <h3 className="mono svc-label">{"Data & infrastructure"}</h3>
+                  <ul>
+                    <li className="svc-item">
+                      <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 20V12M12 20V5M19 20v-6" />
+                      </svg>
+                      <div>
+                        <h4>{"Data, Analytics & BI"}</h4>
+                        <p>
+                          {
+                            "Dashboards and pipelines that turn trading, marketing and finance data into decisions."
+                          }
+                        </p>
+                      </div>
+                    </li>
+                    <li className="svc-item">
+                      <svg className="svc-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9zM10 14h4" />
+                      </svg>
+                      <div>
+                        <h4>{"Cloud, DevOps & Security"}</h4>
+                        <p>
+                          {
+                            "Hardened, monitored cloud with redundancy, encryption and continuous delivery."
+                          }
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"02"}</span>
-                <div>
-                  <h3>{"CRM & Back Office"}</h3>
-                  <p>
-                    {
-                      "Sales, retention, compliance and finance teams working from one source of truth, with automation built in."
-                    }
-                  </p>
-                </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"03"}</span>
-                <div>
-                  <h3>{"Risk Management & Dealing"}</h3>
-                  <p>
-                    {
-                      "Real-time exposure, A/B-book routing insight, alerts and reporting that protect your bottom line."
-                    }
-                  </p>
-                </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"04"}</span>
-                <div>
-                  <h3>{"Prop Challenge Engine"}</h3>
-                  <p>
-                    {
-                      "Configurable evaluations, rule engines, account provisioning and payout flows — fully white-labelled."
-                    }
-                  </p>
-                </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"05"}</span>
-                <div>
-                  <h3>
-                    {"Instant Payments & Secure Gateways "}
-                    <span className="badge">{"Core"}</span>
-                  </h3>
-                  <p>
-                    {
-                      "Our core: instant deposits and withdrawals through clean merchants and vetted gateways, with multi-PSP routing and reconciliation."
-                    }
-                  </p>
-                </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"06"}</span>
-                <div>
-                  <h3>{"Compliance & KYC"}</h3>
-                  <p>
-                    {
-                      "Automated onboarding, document verification, screening and audit trails aligned with regulatory expectations."
-                    }
-                  </p>
-                </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"07"}</span>
-                <div>
-                  <h3>{"Data, Analytics & BI"}</h3>
-                  <p>
-                    {
-                      "Dashboards and data pipelines that turn trading, marketing and finance data into decisions."
-                    }
-                  </p>
-                </div>
-              </li>{" "}
-              <li className="service reveal">
-                <span className="service-no">{"08"}</span>
-                <div>
-                  <h3>{"Cloud, DevOps & Security"}</h3>
-                  <p>
-                    {
-                      "Hardened, monitored cloud infrastructure with redundancy, encryption and continuous delivery."
-                    }
-                  </p>
-                </div>
-              </li>
-            </ol>
+              </div>
+            </div>{" "}
+            <p className="svc-more reveal">
+              {"Not sure which modules you need? "}
+              <a href="#contact" className="link-arrow">
+                {"Book a scoping call "}
+                <span aria-hidden="true">{"→"}</span>
+              </a>
+            </p>
           </div>
         </section>{" "}
         {/* ===================== APPROACH ===================== */}{" "}
