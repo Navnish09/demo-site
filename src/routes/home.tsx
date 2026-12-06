@@ -10,10 +10,6 @@ import { FORMS_URL } from "@/lib/forms";
 
 export const meta: MetaFunction = () => [
   {
-    name: "viewport",
-    content: "width=device-width, initial-scale=1, viewport-fit=cover",
-  },
-  {
     title: "DAV Fintech Solutions | Technology for Brokers, Prop Firms & Fintech",
   },
   {

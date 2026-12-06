@@ -8,6 +8,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         {/* GitHub Pages serves the "/" prerender for /index.html too; rewrite the URL before
             hydration so the client matches the same route the HTML was rendered for. */}
         <script

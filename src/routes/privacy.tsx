@@ -6,10 +6,6 @@ import stylesheet from "@/styles.css?url";
 
 export const meta: MetaFunction = () => [
   {
-    name: "viewport",
-    content: "width=device-width, initial-scale=1",
-  },
-  {
     title: "Privacy Policy | DAV Fintech Solutions",
   },
   {
